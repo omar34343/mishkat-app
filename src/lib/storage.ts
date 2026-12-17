@@ -49,5 +49,6 @@ export const KEYS = {
   lastRead: 'quran.lastRead', // { surah, ayah }
   bookmarks: 'quran.bookmarks', // Array<{ surah, ayah, at }>
   prayer: 'prayer.settings', // place, method, Asr, alerts
+  azkar: 'azkar.progress', // { day, counts: { 'section:item': n } } — resets each day
   translation: (edition: string, surah: number) => `tr.${edition}.${surah}`,
 } as const;

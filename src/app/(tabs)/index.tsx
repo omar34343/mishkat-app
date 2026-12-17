@@ -8,6 +8,7 @@ import { useSQLiteContext } from 'expo-sqlite';
 import { Icon } from '@/components/Icon';
 import { Card, Row, Screen, T } from '@/components/ui';
 import { arabicDigits, useI18n } from '@/i18n';
+import { sectionForNow, sectionIndex } from '@/lib/azkar';
 import { formatTime, getPrayerSettings, nextPrayer, placeName } from '@/lib/prayer';
 import { getAyahOfDay, getBookmarks, getLastRead, getSurahs, type Ayah, type Mark, type Surah } from '@/lib/quran';
 import { QURAN_FONT, useColors } from '@/theme/colors';
@@ -88,6 +89,18 @@ export default function Home() {
         </View>
         <Icon name="quran" color={c.onPrimary} size={40} />
       </Pressable>
+
+      {/* Adhkar for the current time of day */}
+      {(() => {
+        const z = sectionForNow(now);
+        return (
+          <Row
+            icon="azkar"
+            label={`${t('azkar_for_now')}: ${t(z.label)}`}
+            onPress={() => router.push({ pathname: '/azkar/[id]', params: { id: String(sectionIndex(z.cat)) } })}
+          />
+        );
+      })()}
 
       {/* Verse of the day */}
       {verse && (
