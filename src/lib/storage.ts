@@ -48,5 +48,6 @@ export const KEYS = {
   lang: 'settings.lang',
   lastRead: 'quran.lastRead', // { surah, ayah }
   bookmarks: 'quran.bookmarks', // Array<{ surah, ayah, at }>
+  prayer: 'prayer.settings', // place, method, Asr, alerts
   translation: (edition: string, surah: number) => `tr.${edition}.${surah}`,
 } as const;

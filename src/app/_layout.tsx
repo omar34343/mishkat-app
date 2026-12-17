@@ -2,12 +2,14 @@
  * Root layout: loads the Quran font, opens the bundled database, and provides
  * language/direction to every screen.
  */
+import { useEffect } from 'react';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useFonts } from 'expo-font';
 import { SQLiteProvider } from 'expo-sqlite';
 import { ActivityIndicator, View } from 'react-native';
 import { I18nProvider, useI18n } from '@/i18n';
+import { getPrayerSettings, placeName, rescheduleAlerts, type AlertKey } from '@/lib/prayer';
 import { QURAN_FONT, useColors } from '@/theme/colors';
 
 // When quran.db changes in a future version, bump this name so devices get the new copy.
@@ -15,7 +17,15 @@ const DB_NAME = 'quran-v1.db';
 
 function Navigator() {
   const c = useColors();
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
+
+  // Adhan alerts are scheduled 7 days ahead: refresh them every time the app starts.
+  useEffect(() => {
+    const s = getPrayerSettings();
+    const place = placeName(s, lang, t('loc_gps_name'));
+    rescheduleAlerts(s, (k: AlertKey) => t(`prayer_${k}`), (p) => t('adhan_body', { p, c: place }));
+  }, [lang, t]);
+
   return (
     <>
       <StatusBar style="auto" />
@@ -32,6 +42,8 @@ function Navigator() {
         <Stack.Screen name="surah/[id]" options={{ title: '' }} />
         <Stack.Screen name="settings" options={{ title: t('more_settings') }} />
         <Stack.Screen name="privacy" options={{ title: t('more_privacy') }} />
+        <Stack.Screen name="qibla" options={{ title: t('qibla') }} />
+        <Stack.Screen name="prayer-settings" options={{ title: t('prayer_settings') }} />
       </Stack>
     </>
   );

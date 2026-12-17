@@ -21,7 +21,10 @@
       "package": "com.omar34343.mishkat",
       "permissions": [],
       "blockedPermissions": [
-        "android.permission.RECORD_AUDIO"
+        "android.permission.ACCESS_BACKGROUND_LOCATION",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.WRITE_EXTERNAL_STORAGE"
       ]
     },
     "web": {
@@ -57,6 +60,18 @@
         "expo-audio",
         {
           "enableBackgroundPlayback": true
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "يستخدم مشكاة الهدى موقعك على جهازك فقط لحساب مواقيت الصلاة واتجاه القبلة. Mishkat Al-Huda uses your location on your device only, to calculate prayer times and the qibla."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#0F5B4A"
         }
       ]
     ],

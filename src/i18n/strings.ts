@@ -6,6 +6,8 @@
  * NOTE: Arabic and English were written by the developer. Urdu, Indonesian,
  * Turkish and French should be reviewed by native speakers before release.
  */
+import { PRAYER_STRINGS as P } from './strings-prayer';
+
 export const LANGS = [
   { code: 'ar', name: 'العربية', rtl: true },
   { code: 'en', name: 'English', rtl: false },
@@ -259,5 +261,13 @@ const fr: Dict = {
     'L’application ne demande aucun compte et n’envoie aucune donnée à un serveur. La langue, les signets et la position de lecture restent sur votre appareil. Internet sert uniquement à télécharger les traductions et les récitations.',
 };
 
-export const STRINGS: Record<Lang, Dict> = { ar, en, ur, id, tr, fr };
-export type StringKey = keyof Dict;
+// Each feature keeps its text in its own file; they are merged here.
+export const STRINGS = {
+  ar: { ...ar, ...P.ar },
+  en: { ...en, ...P.en },
+  ur: { ...ur, ...P.ur },
+  id: { ...id, ...P.id },
+  tr: { ...tr, ...P.tr },
+  fr: { ...fr, ...P.fr },
+} satisfies Record<Lang, Dict & typeof P.ar>;
+export type StringKey = keyof (typeof STRINGS)['ar'];

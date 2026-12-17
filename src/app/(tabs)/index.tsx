@@ -8,6 +8,7 @@ import { useSQLiteContext } from 'expo-sqlite';
 import { Icon } from '@/components/Icon';
 import { Card, Row, Screen, T } from '@/components/ui';
 import { arabicDigits, useI18n } from '@/i18n';
+import { formatTime, getPrayerSettings, nextPrayer, placeName } from '@/lib/prayer';
 import { getAyahOfDay, getBookmarks, getLastRead, getSurahs, type Ayah, type Mark, type Surah } from '@/lib/quran';
 import { QURAN_FONT, useColors } from '@/theme/colors';
 
@@ -19,6 +20,14 @@ export default function Home() {
   const [verse, setVerse] = useState<(Ayah & { name_ar: string; name_en: string }) | null>(null);
   const [last, setLast] = useState(getLastRead());
   const [marks, setMarks] = useState<Mark[]>([]);
+  const [prayer, setPrayer] = useState(getPrayerSettings);
+  const [now, setNow] = useState(() => new Date());
+
+  // Update the next-prayer card every 30 seconds
+  useEffect(() => {
+    const id = setInterval(() => setNow(new Date()), 30_000);
+    return () => clearInterval(id);
+  }, []);
 
   useEffect(() => {
     getSurahs(db).then(setSurahs).catch(() => {});
@@ -30,6 +39,8 @@ export default function Home() {
     useCallback(() => {
       setLast(getLastRead());
       setMarks(getBookmarks().slice(0, 5));
+      setPrayer(getPrayerSettings());
+      setNow(new Date());
     }, []),
   );
 
@@ -42,6 +53,28 @@ export default function Home() {
   return (
     <Screen>
       <T variant="h2" style={{ color: c.primary }}>{t('home_greeting')}</T>
+
+      {/* Next prayer */}
+      {(() => {
+        const nx = nextPrayer(prayer, now);
+        const mins = Math.max(0, Math.round((nx.at.getTime() - now.getTime()) / 60_000));
+        return (
+          <Pressable onPress={() => router.push('/prayer')} accessibilityRole="button">
+            <Card style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+              <Icon name="prayer" color={c.primary} size={32} />
+              <View style={{ flex: 1 }}>
+                <T variant="small">{t('prayer_next')} · {placeName(prayer, lang, t('loc_gps_name'))}</T>
+                <T style={{ fontSize: 20, fontWeight: '800' }}>
+                  {t(`prayer_${nx.key}`)} · {formatTime(nx.at, prayer.tz, lang)}
+                </T>
+              </View>
+              <T style={{ fontWeight: '700', color: c.primary, fontVariant: ['tabular-nums'] }}>
+                {Math.floor(mins / 60)}:{String(mins % 60).padStart(2, '0')}
+              </T>
+            </Card>
+          </Pressable>
+        );
+      })()}
 
       {/* Continue reading */}
       <Pressable
