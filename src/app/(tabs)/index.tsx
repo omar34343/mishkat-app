@@ -10,6 +10,7 @@ import { Card, Row, Screen, T } from '@/components/ui';
 import { arabicDigits, useI18n } from '@/i18n';
 import { sectionForNow, sectionIndex } from '@/lib/azkar';
 import { formatTime, getPrayerSettings, nextPrayer, placeName } from '@/lib/prayer';
+import { getLastPage, pageOfAyah } from '@/lib/mushaf';
 import { getAyahOfDay, getBookmarks, getLastRead, getSurahs, type Ayah, type Mark, type Surah } from '@/lib/quran';
 import { QURAN_FONT, useColors } from '@/theme/colors';
 
@@ -49,7 +50,16 @@ export default function Home() {
     const s = surahs[n - 1];
     return s ? (lang === 'ar' ? s.name_ar : s.name_en) : String(n);
   };
-  const open = (surah: number, ayah = 1) => router.push({ pathname: '/surah/[id]', params: { id: String(surah), ayah: String(ayah) } });
+  // Open the Mushaf at the page of a verse, with that verse highlighted
+  const open = async (surah: number, ayah = 1) => {
+    const page = await pageOfAyah(db, surah, ayah).catch(() => 1);
+    router.push({ pathname: '/mushaf/[page]', params: { page: String(page), s: String(surah), a: String(ayah) } });
+  };
+  const continueReading = () => {
+    const p = getLastPage();
+    if (p) router.push({ pathname: '/mushaf/[page]', params: { page: String(p) } });
+    else open(1, 1);
+  };
 
   return (
     <Screen>
@@ -79,7 +89,7 @@ export default function Home() {
 
       {/* Continue reading */}
       <Pressable
-        onPress={() => open(last?.surah ?? 1, last?.ayah ?? 1)}
+        onPress={continueReading}
         accessibilityRole="button"
         style={({ pressed }) => [styles.hero, { backgroundColor: c.primary, opacity: pressed ? 0.9 : 1 }]}
       >

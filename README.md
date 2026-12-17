@@ -22,7 +22,8 @@ src/
   app/                  الشاشات (Expo Router: كل ملف = شاشة)
     _layout.tsx         الخط، قاعدة البيانات، اللغة
     (tabs)/             الرئيسية · القرآن · الصلاة · الأذكار · المزيد
-    surah/[id].tsx      قارئ السورة + التفسير + الترجمة + العلامات
+    mushaf/[page].tsx   المصحف صفحات (604 صفحة × 15 سطراً) + تفسير الآية عند الضغط
+    surah/[id].tsx      عرض الآيات مع التفسير والترجمة
     (tabs)/prayer.tsx   الصلاة القادمة + العدّاد + مواقيت اليوم + أجراس التنبيه
     prayer-settings.tsx الموقع (GPS أو مدينة) + طريقة الحساب + العصر
     qibla.tsx           بوصلة القبلة
@@ -56,6 +57,11 @@ scripts/build_quran_db.py  يبني quran.db من بيانات موقع مشكا
 ```bash
 npm run typecheck   # فحص الأنواع
 npm run build:db    # إعادة بناء quran.db (يحتاج مجلد موقع مشكاة الهدى بجانب المشروع)
+python3 scripts/build_mushaf.py /path/to/quran-qcf4/package   # توزيع أسطر المصحف (بعد build:db، يحتاج pip install uharfbuzz)
 python3 scripts/build_cities.py ../-mishkat-alhuda   # إعادة توليد قائمة المدن
 python3 scripts/build_azkar.py ../-mishkat-alhuda    # إعادة توليد الأذكار
 ```
+
+## الحقوق
+
+مصادر المحتوى وتراخيصها في [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). خطوط QCF4 غير مستخدمة لأن ترخيصها يمنع إعادة التوزيع.

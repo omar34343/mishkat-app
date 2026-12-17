@@ -47,6 +47,7 @@ export async function setJSONAsync(key: string, value: unknown): Promise<void> {
 export const KEYS = {
   lang: 'settings.lang',
   lastRead: 'quran.lastRead', // { surah, ayah }
+  lastPage: 'quran.lastPage', // Mushaf page 1–604
   bookmarks: 'quran.bookmarks', // Array<{ surah, ayah, at }>
   prayer: 'prayer.settings', // place, method, Asr, alerts
   azkar: 'azkar.progress', // { day, counts: { 'section:item': n } } — resets each day

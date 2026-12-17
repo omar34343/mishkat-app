@@ -13,7 +13,7 @@ import { getPrayerSettings, placeName, rescheduleAlerts, type AlertKey } from '@
 import { QURAN_FONT, useColors } from '@/theme/colors';
 
 // When quran.db changes in a future version, bump this name so devices get the new copy.
-const DB_NAME = 'quran-v1.db';
+const DB_NAME = 'quran-v2.db';
 
 function Navigator() {
   const c = useColors();
@@ -35,10 +35,12 @@ function Navigator() {
           headerTintColor: c.primary,
           headerTitleStyle: { color: c.ink, fontWeight: '700' },
           headerShadowVisible: false,
+          headerBackButtonDisplayMode: 'minimal', // arrow only (no "(tabs)" label)
           contentStyle: { backgroundColor: c.bg },
         }}
       >
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        <Stack.Screen name="mushaf/[page]" options={{ title: '' }} />
         <Stack.Screen name="surah/[id]" options={{ title: '' }} />
         <Stack.Screen name="azkar/[id]" options={{ title: '' }} />
         <Stack.Screen name="settings" options={{ title: t('more_settings') }} />

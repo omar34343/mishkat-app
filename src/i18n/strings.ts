@@ -7,6 +7,7 @@
  * Turkish and French should be reviewed by native speakers before release.
  */
 import { AZKAR_STRINGS as Z } from './strings-azkar';
+import { MUSHAF_STRINGS as M } from './strings-mushaf';
 import { PRAYER_STRINGS as P } from './strings-prayer';
 
 export const LANGS = [
@@ -264,11 +265,11 @@ const fr: Dict = {
 
 // Each feature keeps its text in its own file; they are merged here.
 export const STRINGS = {
-  ar: { ...ar, ...P.ar, ...Z.ar },
-  en: { ...en, ...P.en, ...Z.en },
-  ur: { ...ur, ...P.ur, ...Z.ur },
-  id: { ...id, ...P.id, ...Z.id },
-  tr: { ...tr, ...P.tr, ...Z.tr },
-  fr: { ...fr, ...P.fr, ...Z.fr },
-} satisfies Record<Lang, Dict & typeof P.ar & typeof Z.ar>;
+  ar: { ...ar, ...P.ar, ...Z.ar, ...M.ar },
+  en: { ...en, ...P.en, ...Z.en, ...M.en },
+  ur: { ...ur, ...P.ur, ...Z.ur, ...M.ur },
+  id: { ...id, ...P.id, ...Z.id, ...M.id },
+  tr: { ...tr, ...P.tr, ...Z.tr, ...M.tr },
+  fr: { ...fr, ...P.fr, ...Z.fr, ...M.fr },
+} satisfies Record<Lang, Dict & typeof P.ar & typeof Z.ar & typeof M.ar>;
 export type StringKey = keyof (typeof STRINGS)['ar'];
