@@ -29,11 +29,13 @@ src/
     qibla.tsx           بوصلة القبلة
     (tabs)/azkar.tsx    أذكار الوقت + الاختصارات + 135 باباً مع البحث
     azkar/[id].tsx      باب الأذكار مع العدّاد والتقدّم اليومي
+    guide/[kind].tsx    دليل الحج والعمرة (6 أقسام) وصفة الصلاة (13 قسماً)
     settings.tsx        اختيار اللغة
     privacy.tsx         ملخص الخصوصية
   components/           Icon (أيقونات SVG) و ui (عناصر مشتركة)
   i18n/                 النصوص بست لغات + اتجاه الواجهة
   lib/                  quran.ts (القرآن) · prayer.ts (المواقيت، التنبيهات، القبلة) · storage.ts (التخزين المحلي)
+  data/guides.json      دليل الحج والعمرة وصفة الصلاة (مولّد من بيانات الموقع)
   data/azkar.json       حصن المسلم: 345 ذكراً في 135 باباً (مولّد من بيانات الموقع)
   data/cities.ts        144 مدينة مع طريقة الحساب لكل دولة (مولّد من بيانات الموقع)
   theme/                الألوان (نهاري/ليلي)
@@ -60,6 +62,7 @@ npm run build:db    # إعادة بناء quran.db (يحتاج مجلد موقع
 python3 scripts/build_mushaf.py /path/to/quran-qcf4/package   # توزيع أسطر المصحف (بعد build:db، يحتاج pip install uharfbuzz)
 python3 scripts/build_cities.py ../-mishkat-alhuda   # إعادة توليد قائمة المدن
 python3 scripts/build_azkar.py ../-mishkat-alhuda    # إعادة توليد الأذكار
+node scripts/build_guides.mjs ../-mishkat-alhuda     # إعادة توليد دليل الحج وصفة الصلاة
 ```
 
 ## الحقوق

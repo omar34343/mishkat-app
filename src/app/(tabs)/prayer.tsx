@@ -6,7 +6,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
 import { Icon } from '@/components/Icon';
-import { Card, Screen, T } from '@/components/ui';
+import { Card, Row, Screen, T } from '@/components/ui';
 import { useI18n } from '@/i18n';
 import {
   computeTimes, countdown, ensureNotificationPermission, formatDates, formatTime, getPrayerSettings, nextPrayer,
@@ -129,6 +129,7 @@ export default function Prayer() {
           <T style={{ fontWeight: '700' }}>{t('prayer_settings')}</T>
         </Pressable>
       </View>
+      <Row icon="info" label={t('guide_salah')} detail={t('guide_salah_sub')} onPress={() => router.push({ pathname: '/guide/[kind]', params: { kind: 'salah' } })} />
     </Screen>
   );
 }

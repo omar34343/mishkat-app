@@ -43,6 +43,7 @@ function Navigator() {
         <Stack.Screen name="mushaf/[page]" options={{ title: '' }} />
         <Stack.Screen name="surah/[id]" options={{ title: '' }} />
         <Stack.Screen name="azkar/[id]" options={{ title: '' }} />
+        <Stack.Screen name="guide/[kind]" options={{ title: '' }} />
         <Stack.Screen name="settings" options={{ title: t('more_settings') }} />
         <Stack.Screen name="privacy" options={{ title: t('more_privacy') }} />
         <Stack.Screen name="qibla" options={{ title: t('qibla') }} />
